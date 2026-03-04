@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ricardo Cavalcante | Luxury Real Estate</title>
+    
+    <!-- Google Fonts: Montserrat -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --gold: #D4AF37;
+            --gold-hover: #C5A028;
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --text-primary: #ffffff;
+            --text-secondary: #cccccc;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body {
+            background-color: #000;
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            padding: 20px;
+        }
+
+        /* Background Image with Overlay */
+        .bg-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            z-index: -1;
+        }
+
+        .bg-overlay::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.75);
+        }
+
+        /* Main Card Container */
+        .card {
+            width: 100%;
+            max-width: 400px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 40px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Profile Section */
+        .profile-img-container {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            border: 3px solid var(--gold);
+            padding: 5px;
+            overflow: hidden;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: -0.5px;
+        }
+
+        h2 {
+            color: var(--gold);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .bio {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            font-style: italic;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        /* Grid Buttons */
+        .grid-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .action-btn {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 20px 10px;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .action-btn:hover {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.05);
+        }
+
+        .action-btn i {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+        }
+
+        .action-btn span {
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+
+        .icon-whatsapp { color: #25D366; }
+        .icon-map { color: #4285F4; }
+        .icon-mail { color: var(--gold); }
+        .icon-web { color: #ffffff; }
+
+        /* Save Contact Button */
+        .save-btn {
+            width: 100%;
+            background: var(--gold);
+            color: #000;
+            border: none;
+            border-radius: 20px;
+            padding: 18px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(212, 175, 55, 0.2);
+        }
+
+        .save-btn:hover {
+            background: var(--gold-hover);
+            transform: scale(1.02);
+        }
+
+        /* Property Highlight */
+        .opportunity {
+            text-align: left;
+            margin-bottom: 30px;
+        }
+
+        .opportunity-label {
+            font-size: 0.65rem;
+            font-weight: 700;
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        .property-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            padding: 10px;
+        }
+
+        .property-img {
+            width: 100%;
+            height: 140px;
+            border-radius: 18px;
+            background-image: url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=600&q=80');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            margin-bottom: 12px;
+        }
+
+        .property-price {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            padding: 5px 10px;
+            border-radius: 8px;
+            font-size: 0.65rem;
+            font-weight: 700;
+        }
+
+        .property-info h4 {
+            font-size: 0.85rem;
+            margin-bottom: 4px;
+        }
+
+        .property-info p {
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+            margin-bottom: 12px;
+        }
+
+        .details-btn {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            transition: background 0.3s;
+        }
+
+        .details-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        /* Footer */
+        .socials {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            margin-bottom: 20px;
+        }
+
+        .socials a {
+            color: var(--text-secondary);
+            font-size: 1.2rem;
+            transition: color 0.3s;
+        }
+
+        .socials a:hover {
+            color: var(--gold);
+        }
+
+        .copyright {
+            font-size: 0.6rem;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Mobile Adjustments */
+        @media (max-width: 380px) {
+            .card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-overlay"></div>
+
+    <div class="card">
+        <!-- Profile -->
+        <div class="profile-img-container">
+            <img src="https://media-for2-1.cdn.whatsapp.net/v/t61.24694-24/639800991_26204376099199227_6294624221228949637_n.jpg?ccb=11-4&oh=01_Q5Aa3wGTlgMRgA2rstACdRBosxS1t_vnStl2jZX-bP96r3qvbw&oe=69B563EE&_nc_sid=5e03e0&_nc_cat=106" alt="Alexandre Ferreira">
+        </div>
+        <h1>Alexandre Ferreira</h1>
+        <h2>Estagiário-TTI</h2>
+        <p class="bio">"Transformando sonhos em endereços exclusivos."</p>
+
+        <!-- Actions -->
+        <div class="grid-actions">
+            <a href="https://wa.me/5582999636812" target="_blank" class="action-btn">
+                <i class="fab fa-whatsapp icon-whatsapp"></i>
+                <span>WhatsApp</span>
+            </a>
+            <a href="https://maps.app.goo.gl/HRZiNQa17YiZ6BbG6" target="_blank" class="action-btn">
+                <i class="fas fa-map-marker-alt icon-map"></i>
+                <span>Localização</span>
+            </a>
+            <a href="mailto:alexmmcl@yahoo.com.br" class="action-btn">
+                <i class="fas fa-envelope icon-mail"></i>
+                <span>E-mail</span>
+            </a>
+            <a href="https://ricardoluxury.com.br" target="_blank" class="action-btn">
+                <i class="fas fa-globe icon-web"></i>
+                <span>Website</span>
+            </a>
+        </div>
+
+        <!-- Save Contact -->
+        <button class="save-btn" onclick="saveContact()">
+            <i class="fas fa-user-plus"></i>
+            SALVAR NA AGENDA
+        </button>
+
+        <!-- Property Highlight -->
+        <div class="opportunity">
+            <span class="opportunity-label">Oportunidade do Mês</span>
+            <div class="property-card">
+                <div class="property-img">
+                    <div class="property-price">R$ 12.500.000</div>
+                </div>
+                <div class="property-info">
+                    <h4>Mansão Contemporânea</h4>
+                    <p><i class="fas fa-location-dot" style="font-size: 0.6rem;"></i> Alphaville, São Paulo</p>
+                    <button class="details-btn">
+                        Ver Detalhes <i class="fas fa-chevron-right" style="font-size: 0.6rem;"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="socials">
+            <a href="#"><i class="fab fa-instagram"></i></a>
+            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#"><i class="fab fa-facebook-f"></i></a>
+        </div>
+        <p class="copyright">&copy; 2024 Ricardo Cavalcante Luxury</p>
+    </div>
+
+    <script>
+        function saveContact() {
+            const vcard = `BEGIN:VCARD
+VERSION:3.0
+FN:Ricardo Cavalcante
+ORG:Luxury Real Estate
+TITLE:Corretor de Imóveis de Luxo
+TEL;TYPE=CELL:+5511999999999
+EMAIL:contato@ricardoluxury.com.br
+URL:https://ricardoluxury.com.br
+END:VCARD`;
+            
+            const blob = new Blob([vcard], { type: 'text/vcard' });
+            const url = window.URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', 'ricardo_cavalcante.vcf');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+        }
+
+        // Simple click feedback for buttons
+        document.querySelectorAll('.action-btn, .details-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                this.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    this.style.transform = '';
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
